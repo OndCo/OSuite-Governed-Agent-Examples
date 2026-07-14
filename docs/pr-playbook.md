@@ -21,11 +21,18 @@ The goal is to contribute a useful governance pattern without making maintainers
 
 ## Target order
 
-1. OpenTelemetry GenAI semantic conventions: propose action governance attributes.
-2. OWASP Agentic Security / Agentic Skills: contribute mitigation language and evidence patterns.
-3. MCP examples: submit a governed tool-call example.
-4. LangGraph examples: submit an action-bound approval checkpoint.
-5. OpenAI Cookbook: submit a guarded tool execution article or example.
+1. LangGraph: contribute an action-bound approval checkpoint example around interruptible workflows.
+2. MCP ecosystem: publish the governed tool-call server to the MCP Registry; avoid adding a third-party server listing to the reference servers repo.
+3. Microsoft Agent Framework: contribute a tool-approval sample that binds approval to an action envelope and lease.
+4. OpenHands: contribute a small governed-command skill or documentation pattern for high-impact shell actions.
+5. Flowise: contribute a no-code governance checkpoint tool/node pattern for agent workflows.
+
+Secondary targets:
+
+- OpenTelemetry GenAI semantic conventions: propose action governance attributes.
+- OWASP Agentic Security: contribute mitigation language and evidence patterns.
+- OpenAI Cookbook: submit a guarded tool execution article or example.
+- Agent observability platforms: attach proof metadata to traces.
 
 ## Reusable PR description
 
@@ -42,3 +49,11 @@ The example is not intended to promote a vendor-specific service. It demonstrate
 
 The example uses a local mock reviewer by default so it can run without external accounts.
 ```
+
+## Reviewer-friendly constraints
+
+- Keep the first PR under roughly 250 lines unless the target repo requires more structure.
+- Do not add OSuite SDK dependencies to upstream examples unless maintainers explicitly ask for a concrete provider integration.
+- Prefer names like "external approval checkpoint", "governed tool call", and "action-bound approval" over OSuite-specific language.
+- Include a short security note that approval is bound to a canonical action hash, not a plain-text prompt.
+- Include a failure path: if approval is missing, expired, or bound to another action hash, execution does not proceed.

@@ -1,0 +1,23 @@
+{
+  "name": "GovernanceCheckpoint",
+  "label": "Governance Checkpoint",
+  "description": "Review a planned agent action before a side-effecting tool executes.",
+  "inputs": {
+    "policyProfile": "enterprise_default",
+    "actionKind": "tool.call",
+    "actionGoal": "Run a planned agent tool",
+    "targetType": "tool",
+    "targetValue": "{{tool.name}}",
+    "effects": ["unknown"],
+    "reviewerMode": "mock",
+    "reviewerWebhookUrl": "",
+    "failClosed": true
+  },
+  "outputs": {
+    "verdict": "approved | requires_approval | denied",
+    "action_hash": "sha256:...",
+    "approval_lease": "object | null",
+    "next_path": "continue | approval_queue | stop"
+  }
+}
+

@@ -92,6 +92,10 @@ console.log(verifyApprovalLease({ lease, envelope }));
 | [`examples/openai-agents-sdk`](examples/openai-agents-sdk) | Wrap an agent tool with action-bound governance. |
 | [`examples/langgraph`](examples/langgraph) | Place a governance checkpoint inside a stateful agent graph. |
 | [`examples/shell-agent`](examples/shell-agent) | Classify local shell commands before a Codex/Claude Code-style agent runs them. |
+| [`examples/microsoft-agent-framework`](examples/microsoft-agent-framework) | Draft an action-bound tool approval sample for Microsoft Agent Framework. |
+| [`examples/openhands`](examples/openhands) | Draft a governed-command skill pattern for developer agents. |
+| [`examples/flowise`](examples/flowise) | Draft a no-code governance checkpoint node contract for Flowise. |
+| [`examples/mcp-registry`](examples/mcp-registry) | Document the correct registry-first path for MCP publication. |
 
 Run the local examples:
 
@@ -116,14 +120,13 @@ The goal is not to push a vendor integration into every project. The goal is to 
 
 Useful first targets:
 
-- OpenTelemetry GenAI semantic conventions: action governance attributes.
-- OWASP Agentic Security: action-bound approval and replayable proof mitigations.
-- MCP examples: governed tool-call checkpoint.
-- LangGraph examples: approval lease around interruptible workflows.
-- OpenAI Cookbook: guarded tool execution example.
-- Agent observability platforms: proof metadata attached to traces.
+- LangGraph: approval lease around interruptible workflows.
+- MCP ecosystem: registry-first governed tool-call server.
+- Microsoft Agent Framework: action-bound tool approval sample.
+- OpenHands: governed-command skill or security guidance.
+- Flowise: no-code governance checkpoint node or example chatflow.
 
-See [`docs/pr-playbook.md`](docs/pr-playbook.md) and [`pr-packets`](pr-packets).
+See [`docs/pr-targets/first-tier.md`](docs/pr-targets/first-tier.md), [`docs/pr-playbook.md`](docs/pr-playbook.md), and [`pr-packets`](pr-packets).
 
 ## Open-Core Boundary
 
