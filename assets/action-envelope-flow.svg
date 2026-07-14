@@ -1,30 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
   <title id="title">Action envelope anatomy</title>
-  <desc id="desc">A black and white diagram explaining actor, runtime, action, policy, evidence, hash, lease, and outcome.</desc>
+  <desc id="desc">A black and white diagram showing the fields inside an OSuite action envelope and how they bind to lease and outcome objects.</desc>
+  <defs>
+    <style>
+      .line { fill: none; stroke: #111; stroke-width: 2; vector-effect: non-scaling-stroke; }
+      .box { fill: #fff; stroke: #111; stroke-width: 2; vector-effect: non-scaling-stroke; }
+      .label { fill: #111; font-family: Arial, Helvetica, sans-serif; text-anchor: middle; }
+      .mono { fill: #111; font-family: "SFMono-Regular", Menlo, Consolas, monospace; text-anchor: middle; }
+      .muted { fill: #555; }
+      .hair { stroke: #d8d8d8; stroke-width: 1; vector-effect: non-scaling-stroke; }
+    </style>
+  </defs>
+
   <rect width="1600" height="1000" fill="#fff"/>
-  <g stroke="#111" stroke-width="2" fill="none">
-    <rect x="110" y="90" width="1380" height="760" rx="28"/>
-    <line x1="110" y1="220" x2="1490" y2="220"/>
-    <line x1="110" y1="390" x2="1490" y2="390"/>
-    <line x1="110" y1="560" x2="1490" y2="560"/>
-    <line x1="110" y1="730" x2="1490" y2="730"/>
-    <line x1="800" y1="220" x2="800" y2="730"/>
+
+  <text class="label" x="800" y="82" font-size="44" font-weight="700">Action Envelope Anatomy</text>
+  <text class="label muted" x="800" y="120" font-size="22">a portable object for reviewing agent actions before they execute</text>
+
+  <rect class="box" x="140" y="170" width="1320" height="620" rx="26"/>
+  <line class="line" x1="140" y1="280" x2="1460" y2="280"/>
+  <line class="hair" x1="140" y1="450" x2="1460" y2="450"/>
+  <line class="hair" x1="140" y1="620" x2="1460" y2="620"/>
+  <line class="hair" x1="800" y1="280" x2="800" y2="790"/>
+
+  <text class="label" x="800" y="237" font-size="34" font-weight="700">osuite.action_envelope.v1</text>
+
+  <g>
+    <text class="label" x="470" y="345" font-size="27" font-weight="700">Actor</text>
+    <text class="mono muted" x="470" y="382" font-size="18">agent / human / service</text>
+
+    <text class="label" x="1130" y="345" font-size="27" font-weight="700">Runtime</text>
+    <text class="mono muted" x="1130" y="382" font-size="18">shell / MCP / SDK / workflow</text>
+
+    <text class="label" x="470" y="515" font-size="27" font-weight="700">Action</text>
+    <text class="mono muted" x="470" y="552" font-size="18">kind + goal + targets + effects</text>
+
+    <text class="label" x="1130" y="515" font-size="27" font-weight="700">Policy</text>
+    <text class="mono muted" x="1130" y="552" font-size="18">profile + version + authority</text>
+
+    <text class="label" x="470" y="685" font-size="27" font-weight="700">Evidence</text>
+    <text class="mono muted" x="470" y="722" font-size="18">context refs + verifier refs</text>
+
+    <text class="label" x="1130" y="685" font-size="27" font-weight="700">Action Hash</text>
+    <text class="mono muted" x="1130" y="722" font-size="18">stable canonical fingerprint</text>
   </g>
-  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#111">
-    <text x="160" y="165" font-size="42" font-weight="700">Action Envelope</text>
-    <text x="160" y="285" font-size="28" font-weight="700">Actor</text>
-    <text x="160" y="330" font-size="22">agent, human, service, system</text>
-    <text x="850" y="285" font-size="28" font-weight="700">Runtime</text>
-    <text x="850" y="330" font-size="22">shell, MCP, workflow, SDK</text>
-    <text x="160" y="455" font-size="28" font-weight="700">Action</text>
-    <text x="160" y="500" font-size="22">kind, goal, targets, effects</text>
-    <text x="850" y="455" font-size="28" font-weight="700">Policy</text>
-    <text x="850" y="500" font-size="22">profile, version, authority lane</text>
-    <text x="160" y="625" font-size="28" font-weight="700">Evidence</text>
-    <text x="160" y="670" font-size="22">context refs, verifier refs, hashes</text>
-    <text x="850" y="625" font-size="28" font-weight="700">Hash</text>
-    <text x="850" y="670" font-size="22">stable fingerprint of canonical content</text>
-    <text x="160" y="795" font-size="28" font-weight="700">Approval Lease</text>
-    <text x="850" y="795" font-size="28" font-weight="700">Outcome Receipt</text>
+
+  <g>
+    <rect class="box" x="250" y="850" width="430" height="90" rx="16"/>
+    <rect class="box" x="920" y="850" width="430" height="90" rx="16"/>
+    <path class="line" d="M800 790 V835 M800 835 H465 M800 835 H1135"/>
+
+    <text class="label" x="465" y="905" font-size="26" font-weight="700">Approval Lease</text>
+    <text class="label" x="1135" y="905" font-size="26" font-weight="700">Outcome Receipt</text>
   </g>
 </svg>
