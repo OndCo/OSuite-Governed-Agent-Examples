@@ -1,0 +1,34 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ond.cc/schemas/osuite/proof-bundle.schema.json",
+  "title": "OSuite Proof Bundle",
+  "type": "object",
+  "required": ["schema_version", "bundle_id", "envelope", "approval_lease", "outcome", "external_verifier_refs", "proof_hash"],
+  "properties": {
+    "schema_version": { "const": "osuite.proof_bundle.v1" },
+    "bundle_id": { "type": "string", "minLength": 1 },
+    "envelope": { "$ref": "./action-envelope.schema.json" },
+    "approval_lease": { "$ref": "./approval-lease.schema.json" },
+    "outcome": { "$ref": "./outcome-receipt.schema.json" },
+    "external_verifier_refs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["provider", "phase", "action_hash", "verification_valid"],
+        "properties": {
+          "provider": { "type": "string", "minLength": 1 },
+          "phase": { "type": "string", "minLength": 1 },
+          "action_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+          "evidence_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+          "decision_ref": { "type": "string" },
+          "source_class": { "type": "string" },
+          "mapping_status": { "type": "string" },
+          "verification_valid": { "type": "boolean" }
+        },
+        "additionalProperties": true
+      }
+    },
+    "proof_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+  },
+  "additionalProperties": false
+}

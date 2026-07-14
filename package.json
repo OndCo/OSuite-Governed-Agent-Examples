@@ -1,0 +1,19 @@
+{
+  "name": "osuite-governed-agent-examples",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Reference examples for action-bound governance in AI agent frameworks.",
+  "scripts": {
+    "test": "node --test packages/governed-action-core/test/*.test.js",
+    "examples:smoke": "node examples/mcp-server/src/server.js --smoke && node examples/shell-agent/demo.js"
+  },
+  "workspaces": [
+    "packages/*",
+    "examples/*"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "Apache-2.0"
+}

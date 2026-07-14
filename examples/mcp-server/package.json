@@ -1,0 +1,9 @@
+{
+  "name": "@osuite/example-mcp-server",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "smoke": "node src/server.js --smoke"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ond.cc/schemas/osuite/approval-lease.schema.json",
+  "title": "OSuite Approval Lease",
+  "type": "object",
+  "required": ["schema_version", "lease_id", "action_hash", "decision", "reviewer", "issued_at", "expires_at", "ttl_seconds", "lease_hash"],
+  "properties": {
+    "schema_version": { "const": "osuite.approval_lease.v1" },
+    "lease_id": { "type": "string", "minLength": 1 },
+    "action_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "decision": { "type": "string", "enum": ["approved", "denied", "requires_approval"] },
+    "reviewer": {
+      "type": "object",
+      "required": ["id", "type"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "type": "string", "enum": ["human", "system", "service"] }
+      },
+      "additionalProperties": true
+    },
+    "reason": { "type": "string" },
+    "issued_at": { "type": "string", "format": "date-time" },
+    "expires_at": { "type": "string", "format": "date-time" },
+    "ttl_seconds": { "type": "integer", "minimum": 1 },
+    "lease_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+  },
+  "additionalProperties": false
+}

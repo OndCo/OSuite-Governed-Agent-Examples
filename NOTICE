@@ -1,0 +1,5 @@
+OSuite Governed Agent Examples
+Copyright 2026 Ond Holdings Inc.
+
+This repository contains open reference examples for action-bound governance in AI agent frameworks.
+It does not include OSuite managed SaaS implementation code, proprietary parser packs, scoring weights, billing logic, or enterprise policy engines.

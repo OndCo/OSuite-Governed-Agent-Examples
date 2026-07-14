@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ond.cc/schemas/osuite/outcome-receipt.schema.json",
+  "title": "OSuite Outcome Receipt",
+  "type": "object",
+  "required": ["schema_version", "outcome_id", "action_hash", "lease_hash", "status", "summary", "observed_at", "outcome_hash"],
+  "properties": {
+    "schema_version": { "const": "osuite.outcome_receipt.v1" },
+    "outcome_id": { "type": "string", "minLength": 1 },
+    "action_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "lease_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" },
+    "status": { "type": "string", "enum": ["completed", "failed", "skipped", "blocked"] },
+    "summary": { "type": "string", "minLength": 1 },
+    "observed_at": { "type": "string", "format": "date-time" },
+    "outcome_hash": { "type": "string", "pattern": "^sha256:[a-f0-9]{64}$" }
+  },
+  "additionalProperties": false
+}

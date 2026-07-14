@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1800" height="900" viewBox="0 0 1800 900" role="img" aria-labelledby="title desc">
+  <title id="title">Governed action loop</title>
+  <desc id="desc">A black and white architecture diagram showing action envelope, decision, approval lease, execution, outcome receipt, and proof bundle.</desc>
+  <rect width="1800" height="900" fill="#fff"/>
+  <g fill="none" stroke="#111" stroke-width="2">
+    <rect x="80" y="120" width="230" height="120" rx="18"/>
+    <rect x="370" y="120" width="250" height="120" rx="18"/>
+    <rect x="680" y="120" width="250" height="120" rx="18"/>
+    <rect x="990" y="120" width="250" height="120" rx="18"/>
+    <rect x="1300" y="120" width="250" height="120" rx="18"/>
+    <path d="M310 180h60M620 180h60M930 180h60M1240 180h60" marker-end="url(#arrow)"/>
+    <rect x="370" y="380" width="870" height="300" rx="24"/>
+    <path d="M805 240v140" marker-end="url(#arrow)"/>
+    <path d="M1115 240v140" marker-end="url(#arrow)"/>
+  </g>
+  <g font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#111">
+    <text x="112" y="170" font-size="28" font-weight="700">Agent</text>
+    <text x="112" y="205" font-size="20">proposes action</text>
+    <text x="402" y="170" font-size="28" font-weight="700">Envelope</text>
+    <text x="402" y="205" font-size="20">canonical hash</text>
+    <text x="712" y="170" font-size="28" font-weight="700">Decision</text>
+    <text x="712" y="205" font-size="20">policy / reviewer</text>
+    <text x="1022" y="170" font-size="28" font-weight="700">Lease</text>
+    <text x="1022" y="205" font-size="20">bounded approval</text>
+    <text x="1332" y="170" font-size="28" font-weight="700">Execute</text>
+    <text x="1332" y="205" font-size="20">only if valid</text>
+    <text x="420" y="450" font-size="32" font-weight="700">Proof bundle</text>
+    <text x="420" y="500" font-size="24">envelope + lease + outcome + verifier refs</text>
+    <text x="420" y="560" font-size="20">The approval is not a reusable yes. It is a scoped lease over one action hash.</text>
+    <text x="420" y="610" font-size="20">If the action changes, the hash changes, and the lease no longer applies.</text>
+  </g>
+  <defs>
+    <marker id="arrow" markerWidth="12" markerHeight="12" refX="10" refY="6" orient="auto">
+      <path d="M2 2l8 4-8 4" fill="none" stroke="#111" stroke-width="2"/>
+    </marker>
+  </defs>
+</svg>
