@@ -1,5 +1,5 @@
 {
-  "name": "@osuite/governed-action-core",
+  "name": "osuite-governed-action-core",
   "version": "0.1.0",
   "type": "module",
   "description": "Open reference primitives for action-bound governance examples.",
