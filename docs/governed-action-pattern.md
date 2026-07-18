@@ -41,3 +41,4 @@ The local mock reviewer can be replaced by:
 - an external verifier checkpoint.
 
 The important boundary is that these systems review the same canonical action object rather than a free-form summary.
+When an external verifier is used, its source class should be derived from an authenticated mediator identity, and its returned decision reference should bind to the same canonical action hash.

@@ -23,7 +23,9 @@
           "decision_ref": { "type": "string" },
           "source_class": { "type": "string" },
           "mapping_status": { "type": "string" },
-          "verification_valid": { "type": "boolean" }
+          "verification_valid": { "type": "boolean" },
+          "reference_composition": { "type": "object" },
+          "cava_execution_binding": { "type": "object" }
         },
         "additionalProperties": true
       }

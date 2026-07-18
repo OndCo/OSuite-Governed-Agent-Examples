@@ -29,10 +29,20 @@ A verifier reference should be attached as evidence:
   "action_hash": "sha256:...",
   "evidence_hash": "sha256:...",
   "decision_ref": "verifier-event-123",
-  "source_class": "osuite_checkpoint",
-  "mapping_status": "mapped",
-  "verification_valid": true
+  "source_class": "independent_mediator",
+  "mapping_status": "verified_checkpoint",
+  "verification_valid": true,
+  "reference_composition": {
+    "composition": "agent_to_osuite_checkpoint_to_external_review",
+    "source_class_derivation": "bearer_key_registry",
+    "externally_challengeable": true
+  },
+  "cava_execution_binding": {
+    "status": "matched",
+    "approved_cava_fingerprint": "sha256:...",
+    "execution_cava_fingerprint": "sha256:..."
+  }
 }
 ```
 
-This repository keeps verifier integration abstract. OSuite production integrations can bind this reference to managed verifier network billing, account mapping, and partner proof checks.
+The important detail is that `source_class` should be derived by the verifier from the authenticated calling boundary, not supplied by the agent as a label. OSuite production integrations can bind this reference to managed verifier network billing, account mapping, partner proof checks, and approval-vs-execution divergence detection.
