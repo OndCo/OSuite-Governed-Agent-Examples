@@ -32,6 +32,7 @@ Secondary targets:
 - OpenTelemetry GenAI semantic conventions: propose action governance attributes.
 - OWASP Agentic Security: contribute mitigation language and evidence patterns.
 - OpenAI Cookbook: submit a guarded tool execution article or example.
+- LlamaIndex: keep third-party governance patterns in this repo unless maintainers request a cookbook/community location.
 - Agent observability platforms: attach proof metadata to traces.
 
 ## Reusable PR description

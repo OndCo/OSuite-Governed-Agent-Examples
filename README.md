@@ -91,6 +91,7 @@ console.log(verifyApprovalLease({ lease, envelope }));
 | [`examples/mcp-server`](examples/mcp-server) | Govern an MCP-style tool call before execution. |
 | [`examples/openai-agents-sdk`](examples/openai-agents-sdk) | Wrap an agent tool with action-bound governance. |
 | [`examples/langgraph`](examples/langgraph) | Place a governance checkpoint inside a stateful agent graph. |
+| [`examples/llamaindex`](examples/llamaindex) | Keep a LlamaIndex governed tool-boundary pattern as an external example. |
 | [`examples/shell-agent`](examples/shell-agent) | Classify local shell commands before a Codex/Claude Code-style agent runs them. |
 | [`examples/microsoft-agent-framework`](examples/microsoft-agent-framework) | Draft an action-bound tool approval sample for Microsoft Agent Framework. |
 | [`examples/openhands`](examples/openhands) | Draft a governed-command skill pattern for developer agents. |
