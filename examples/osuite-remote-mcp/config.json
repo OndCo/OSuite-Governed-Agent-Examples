@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "osuite": {
+      "type": "streamableHttp",
+      "url": "https://studio.osuite.ai/api/connectors/osuite/mcp",
+      "disabled": false,
+      "autoApprove": []
+    }
+  }
+}
