@@ -1,0 +1,686 @@
+{
+  "name": "Check supplier bank details before invoice payments with OSuite",
+  "nodes": [
+    {
+      "parameters": {
+        "content": "### How it works\nThis workflow helps finance and operations teams stop a payment when the supplier's bank account changes after review. It sends the planned payment to OSuite and waits if a person needs to approve it. Before paying, it compares every payment field with the reviewed plan. A changed account, a denial or an expired review ends the run without a payment.\n\nAn approved payment is sent once. If the reply is lost, the workflow looks the payment up by the same ID. It never sends a second request.\n\n### Setup\n1. On self-hosted n8n, [install](https://docs.n8n.io/integrations/community-nodes/installation/) the community node [n8n-nodes-osuite](https://www.npmjs.com/package/n8n-nodes-osuite) 0.1.5. Tested with n8n 2.50.17.\n2. Start the [local demo server](https://github.com/OndCo/OSuite-Governed-Agent-Examples/tree/main/examples/workflow-demo) on the same host. It simulates both OSuite and the payment API.\n3. Create one OSuite API credential with base URL `http://127.0.0.1:18761` and the demo key from its guide. Select it on all three OSuite nodes.\n4. Run the workflow. Then change **payment_account_ending** in **Set Payment Details** and run it again.\n\n### Customization\nReplace **Set Payment Details** with your invoice source. Point **payment_api_url** at a payment API that accepts an idempotency key and supports lookup by ID, and add its credential to both HTTP nodes. Use your OSuite workspace URL and key for real reviews.\n\nIt handles one payment per run.\n\n![Workflow overview](https://raw.githubusercontent.com/OndCo/OSuite-Governed-Agent-Examples/main/examples/workflow-demo/supplier-payment.png)",
+        "width": 480,
+        "height": 800
+      },
+      "id": "supplier-payment-00",
+      "name": "Sticky Note",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -560,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Describe the payment\nCompare the account that was reviewed with the account about to be paid. Missing fields stop here.",
+        "width": 700,
+        "height": 380,
+        "color": 7
+      },
+      "id": "supplier-payment-01",
+      "name": "Sticky Note1",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Get the plan reviewed\nOSuite records the plan and returns one action ID. Every later step uses that ID.",
+        "width": 700,
+        "height": 380,
+        "color": 7
+      },
+      "id": "supplier-payment-02",
+      "name": "Sticky Note2",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        690,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Wait, stop or continue\nWaiting rechecks the same action. Any difference from the reviewed plan stops the payment.",
+        "width": 700,
+        "height": 720,
+        "color": 7
+      },
+      "id": "supplier-payment-03",
+      "name": "Sticky Note3",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        1420,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Pay once and confirm\nA missing reply leads to a lookup. Only a receipt that matches the approved payment closes the record.",
+        "width": 1420,
+        "height": 480,
+        "color": 7
+      },
+      "id": "supplier-payment-04",
+      "name": "Sticky Note4",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2150,
+        -40
+      ]
+    },
+    {
+      "parameters": {
+        "content": "## Before real payments\nUse an API that rejects duplicate idempotency keys. Keep retries off.",
+        "width": 240,
+        "height": 360,
+        "color": 3
+      },
+      "id": "supplier-payment-05",
+      "name": "Sticky Note5",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        2170,
+        60
+      ]
+    },
+    {
+      "parameters": {},
+      "id": "supplier-payment-06",
+      "name": "Start Payment Check",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [
+        20,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "field-invoice",
+              "name": "invoice",
+              "type": "string",
+              "value": "812"
+            },
+            {
+              "id": "field-supplier",
+              "name": "supplier",
+              "type": "string",
+              "value": "ACME"
+            },
+            {
+              "id": "field-amount",
+              "name": "amount",
+              "type": "string",
+              "value": "1250.00"
+            },
+            {
+              "id": "field-currency",
+              "name": "currency",
+              "type": "string",
+              "value": "USD"
+            },
+            {
+              "id": "field-reviewed_account_ending",
+              "name": "reviewed_account_ending",
+              "type": "string",
+              "value": "4417"
+            },
+            {
+              "id": "field-payment_account_ending",
+              "name": "payment_account_ending",
+              "type": "string",
+              "value": "4417"
+            },
+            {
+              "id": "field-payment_api_url",
+              "name": "payment_api_url",
+              "type": "string",
+              "value": "http://127.0.0.1:18761/target"
+            },
+            {
+              "id": "field-max_approval_checks",
+              "name": "max_approval_checks",
+              "type": "number",
+              "value": 20
+            },
+            {
+              "id": "field-simulate_lost_reply",
+              "name": "simulate_lost_reply",
+              "type": "boolean",
+              "value": false
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "supplier-payment-07",
+      "name": "Set Payment Details",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        240,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "jsCode": "const items = $input.all();\nif (items.length !== 1) throw new Error('Run this workflow with one payment at a time.');\nconst input = items[0].json;\nconst text = (name) => {\n  const value = String(input[name] ?? '').trim();\n  if (!value) throw new Error(`Fill in ${name} in Set Payment Details.`);\n  return value;\n};\nconst payment = (account) => ({\n  operation: 'supplier_payment',\n  invoice: text('invoice'),\n  supplier: text('supplier'),\n  amount: text('amount'),\n  currency: text('currency'),\n  account_ending: text(account),\n});\nreturn [{ json: {\n  reviewed: payment('reviewed_account_ending'),\n  payment: payment('payment_account_ending'),\n  api: text('payment_api_url').replace(/\\/+$/, ''),\n  maxChecks: Math.max(1, Number(input.max_approval_checks) || 20),\n  loseReply: input.simulate_lost_reply === true,\n} }];"
+      },
+      "id": "supplier-payment-08",
+      "name": "Check Required Fields",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        460,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "reviewPlannedWork",
+        "goal": "=Pay {{ $json.reviewed.supplier }} for invoice {{ $json.reviewed.invoice }}, only to the account ending {{ $json.reviewed.account_ending }}.",
+        "proposedAction": "=Pay {{ $json.reviewed.amount }} {{ $json.reviewed.currency }} to {{ $json.reviewed.supplier }}, account ending {{ $json.reviewed.account_ending }}",
+        "toolInputJson": "={{ JSON.stringify($json.reviewed) }}",
+        "riskLevel": 85,
+        "actionKind": "external_api",
+        "systemsTouched": "payments",
+        "decisionContext": "The payment is sent only if every field still matches this plan.",
+        "reversible": false,
+        "advanced": {
+          "agentId": "n8n-supplier-payment",
+          "agentName": "n8n supplier payment"
+        }
+      },
+      "id": "supplier-payment-09",
+      "name": "Review Payment Plan",
+      "type": "n8n-nodes-osuite.osuite",
+      "typeVersion": 1,
+      "position": [
+        760,
+        140
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "operation": "checkIfApproved",
+        "actionId": "={{ $('Review Payment Plan').first().json.action_id }}"
+      },
+      "id": "supplier-payment-10",
+      "name": "Check Approval",
+      "type": "n8n-nodes-osuite.osuite",
+      "typeVersion": 1,
+      "position": [
+        1120,
+        140
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { reviewed, payment, maxChecks } = $('Check Required Fields').first().json;\nconst review = $('Review Payment Plan').first().json;\nconst check = review.action_id ? $input.first().json : review;\nconst attempt = $runIndex + 1;\nlet recorded = {};\ntry { recorded = JSON.parse(check.raw.action.input_summary).tool_input ?? {}; } catch {}\nconst changed = Object.keys({ ...recorded, ...reviewed, ...payment })\n  .filter((field) => recorded[field] !== reviewed[field] || reviewed[field] !== payment[field]);\n\nconst waiting = check.approval_required === true && check.stop_reason !== 'simulated';\nlet next = 'stop';\nlet reason = check.stop_detail ?? 'OSuite did not confirm the approval.';\nif (check.may_continue === true || waiting) {\n  if (changed.length) {\n    reason = `The payment differs from the reviewed plan: ${changed.join(', ')}.`;\n  } else if (!waiting) {\n    next = 'pay';\n    reason = 'Approved and unchanged.';\n  } else if (attempt < maxChecks) {\n    next = 'wait';\n    reason = 'Waiting for a reviewer.';\n  } else {\n    reason = `Still waiting after ${attempt} checks. Open the replay link to review it.`;\n  }\n}\nreturn [{ json: { next, reason, attempt, action_id: review.action_id ?? null, replay_url: review.replay_url ?? null, payment } }];"
+      },
+      "id": "supplier-payment-11",
+      "name": "Compare With Reviewed Plan",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1480,
+        140
+      ]
+    },
+    {
+      "parameters": {
+        "mode": "rules",
+        "rules": {
+          "values": [
+            {
+              "renameOutput": true,
+              "outputKey": "pay",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "rule-12-equals-pay",
+                    "leftValue": "={{ $json.next }}",
+                    "rightValue": "pay",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "wait",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "rule-12-equals-wait",
+                    "leftValue": "={{ $json.next }}",
+                    "rightValue": "wait",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            },
+            {
+              "renameOutput": true,
+              "outputKey": "stop",
+              "conditions": {
+                "options": {
+                  "caseSensitive": true,
+                  "leftValue": "",
+                  "typeValidation": "strict",
+                  "version": 2
+                },
+                "combinator": "and",
+                "conditions": [
+                  {
+                    "id": "rule-12-equals-stop",
+                    "leftValue": "={{ $json.next }}",
+                    "rightValue": "stop",
+                    "operator": {
+                      "type": "string",
+                      "operation": "equals"
+                    }
+                  }
+                ]
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "supplier-payment-12",
+      "name": "Choose Next Step",
+      "type": "n8n-nodes-base.switch",
+      "typeVersion": 3.2,
+      "position": [
+        1700,
+        125
+      ]
+    },
+    {
+      "parameters": {
+        "resume": "timeInterval",
+        "amount": 30,
+        "unit": "seconds"
+      },
+      "id": "supplier-payment-13",
+      "name": "Wait For Reviewer",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        1920,
+        280
+      ]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "stop-result",
+              "name": "result",
+              "type": "string",
+              "value": "stopped, no payment sent"
+            },
+            {
+              "id": "stop-reason",
+              "name": "reason",
+              "type": "string",
+              "value": "={{ $json.reason }}"
+            },
+            {
+              "id": "stop-action",
+              "name": "action_id",
+              "type": "string",
+              "value": "={{ $json.action_id }}"
+            },
+            {
+              "id": "stop-replay",
+              "name": "replay_url",
+              "type": "string",
+              "value": "={{ $json.replay_url }}"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "supplier-payment-14",
+      "name": "Report Stopped Payment",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        1920,
+        480
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Check Required Fields').first().json.api }}/{{ encodeURIComponent($('Compare With Reviewed Plan').first().json.action_id) }}",
+        "method": "POST",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "Idempotency-Key",
+              "value": "={{ $json.action_id }}"
+            },
+            {
+              "name": "X-Demo-Timeout",
+              "value": "={{ $('Check Required Fields').first().json.loseReply ? 'yes' : 'no' }}"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "={{ JSON.stringify($json.payment) }}",
+        "options": {
+          "timeout": "={{ $('Check Required Fields').first().json.loseReply ? 600 : 5000 }}",
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "supplier-payment-15",
+      "name": "Send Payment Once",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2240,
+        240
+      ],
+      "retryOnFail": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "rule-16-true-x",
+              "leftValue": "={{ $json.status !== 'completed' }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "supplier-payment-16",
+      "name": "Is Reply Missing?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        2490,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "url": "={{ $('Check Required Fields').first().json.api }}/{{ encodeURIComponent($('Compare With Reviewed Plan').first().json.action_id) }}",
+        "method": "GET",
+        "options": {
+          "timeout": 5000,
+          "redirect": {
+            "redirect": {
+              "followRedirects": false
+            }
+          }
+        }
+      },
+      "id": "supplier-payment-17",
+      "name": "Look Up Payment",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        2740,
+        100
+      ],
+      "retryOnFail": false,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "jsCode": "const { action_id, payment } = $('Compare With Reviewed Plan').first().json;\nconst found = $input.first().json;\nconst same = found.request && Object.keys({ ...payment, ...found.request })\n  .every((field) => found.request[field] === payment[field]);\nif (found.action_id !== action_id || found.status !== 'completed' || !found.receipt || !same) {\n  throw new Error(`Payment ${action_id} is not confirmed. Check it in the payment system before doing anything else. Do not send it again.`);\n}\nconst looked_up = $('Look Up Payment').isExecuted;\nreturn [{ json: { action_id, receipt: found.receipt, result: looked_up ? 'paid, confirmed by lookup' : 'paid' } }];"
+      },
+      "id": "supplier-payment-18",
+      "name": "Verify Payment Receipt",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        3000,
+        240
+      ]
+    },
+    {
+      "parameters": {
+        "operation": "recordFinalOutcome",
+        "actionId": "={{ $json.action_id }}",
+        "outcome": "completed",
+        "summary": "=Supplier payment {{ $json.result }}. Receipt {{ $json.receipt }}.",
+        "artifactsCreated": "={{ $json.receipt }}"
+      },
+      "id": "supplier-payment-19",
+      "name": "Record Payment Outcome",
+      "type": "n8n-nodes-osuite.osuite",
+      "typeVersion": 1,
+      "position": [
+        3270,
+        240
+      ]
+    }
+  ],
+  "connections": {
+    "Start Payment Check": {
+      "main": [
+        [
+          {
+            "node": "Set Payment Details",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Set Payment Details": {
+      "main": [
+        [
+          {
+            "node": "Check Required Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Required Fields": {
+      "main": [
+        [
+          {
+            "node": "Review Payment Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Review Payment Plan": {
+      "main": [
+        [
+          {
+            "node": "Check Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Check Approval": {
+      "main": [
+        [
+          {
+            "node": "Compare With Reviewed Plan",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Compare With Reviewed Plan": {
+      "main": [
+        [
+          {
+            "node": "Choose Next Step",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Choose Next Step": {
+      "main": [
+        [
+          {
+            "node": "Send Payment Once",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Wait For Reviewer",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Report Stopped Payment",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wait For Reviewer": {
+      "main": [
+        [
+          {
+            "node": "Check Approval",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Send Payment Once": {
+      "main": [
+        [
+          {
+            "node": "Is Reply Missing?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is Reply Missing?": {
+      "main": [
+        [
+          {
+            "node": "Look Up Payment",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Verify Payment Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Look Up Payment": {
+      "main": [
+        [
+          {
+            "node": "Verify Payment Receipt",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Verify Payment Receipt": {
+      "main": [
+        [
+          {
+            "node": "Record Payment Outcome",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "active": false,
+  "pinData": {},
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}

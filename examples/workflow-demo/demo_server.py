@@ -1,5 +1,6 @@
 """Loopback-only OSuite and idempotent target double. Never use production data."""
 
+import argparse
 import json
 import threading
 import time
@@ -7,10 +8,24 @@ from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
 from scenarios import examples
 
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument(
+    "--approve-after",
+    type=int,
+    default=1,
+    metavar="N",
+    help="keep a request waiting until its Nth status check",
+)
+parser.add_argument(
+    "--deny", action="store_true", help="deny every request instead of approving it"
+)
+options = parser.parse_args()
+
 lock = threading.Lock()
 events = []
 actions = {}
 ledger = {}
+checks = {}
 
 
 def record(id, plan):
@@ -27,6 +42,16 @@ def record(id, plan):
             action_id=id, state="approved", required_approvals=1, approvals_granted=1
         ),
     )
+
+
+def decide(id):
+    checks[id] = checks.get(id, 0) + 1
+    waiting = checks[id] < options.approve_after
+    state = "pending" if waiting else "denied" if options.deny else "approved"
+    res = actions[id]
+    if res["action"]["status"] in ("running", "pending_approval"):
+        res["action"]["status"] = "pending_approval" if waiting else "running"
+        res["approval"].update(state=state, approvals_granted=int(state == "approved"))
 
 
 def seed():
@@ -66,12 +91,18 @@ class Stub(BaseHTTPRequestHandler):
                 id = data["action_id"]
                 plan = json.loads(data["input_summary"])["tool_input"]
                 actions[id] = res = record(id, plan)
+                checks[id] = 0
+                if options.approve_after > 1 or options.deny:
+                    res["approval"].update(state="pending", approvals_granted=0)
+                    res["action"]["status"] = "pending_approval"
                 ev.update(action_id=id, reviewed=plan)
             elif p.startswith("/api/actions/"):
                 if id not in actions:
                     status = 404
                 else:
                     res = actions[id]
+                    if self.command == "GET" and id in checks:
+                        decide(id)
                     if self.command == "PATCH":
                         res["action"]["status"] = data["status"]
                         ev["outcome"] = data["output_summary"]

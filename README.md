@@ -98,7 +98,7 @@ console.log(verifyApprovalLease({ lease, envelope }));
 | [`examples/flowise`](examples/flowise) | Draft a no-code governance checkpoint node contract for Flowise. |
 | [`examples/mcp-registry`](examples/mcp-registry) | Document the correct registry-first path for MCP publication. |
 | [`examples/dify-plugin`](examples/dify-plugin) | Source of the OSuite tool plugin on Dify Marketplace, which reviews a planned action before a workflow continues. |
-| [`examples/workflow-demo`](examples/workflow-demo) | Loopback server for trying the OSuite n8n and Node-RED templates without an account. |
+| [`examples/workflow-demo`](examples/workflow-demo) | n8n workflow that stops a supplier payment when the bank account changes after review, with a local demo server. |
 
 Run the local examples:
 
