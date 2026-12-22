@@ -20,7 +20,7 @@ The server stands in for OSuite and for the payment system. It approves every sy
 
 ## Import the workflow
 
-1. On self-hosted n8n, [install](https://docs.n8n.io/integrations/community-nodes/installation/) the community node [`n8n-nodes-osuite`](https://www.npmjs.com/package/n8n-nodes-osuite) 0.1.5. The workflow was tested with n8n 2.50.17.
+1. On self-hosted n8n, [install](https://docs.n8n.io/integrations/community-nodes/installation/) the community node [`n8n-nodes-osuite`](https://www.npmjs.com/package/n8n-nodes-osuite) 0.1.6. The workflow was tested with n8n 2.50.17.
 2. Import [`supplier-payment.n8n.json`](supplier-payment.n8n.json).
 3. Create an OSuite API credential with base URL `http://127.0.0.1:18761` and the demo key `OSUITE_API_KEY`. Select it on the three OSuite nodes.
 4. Run the workflow.
