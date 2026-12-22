@@ -97,6 +97,7 @@ console.log(verifyApprovalLease({ lease, envelope }));
 | [`examples/openhands`](examples/openhands) | Draft a governed-command skill pattern for developer agents. |
 | [`examples/flowise`](examples/flowise) | Draft a no-code governance checkpoint node contract for Flowise. |
 | [`examples/mcp-registry`](examples/mcp-registry) | Document the correct registry-first path for MCP publication. |
+| [`examples/dify-plugin`](examples/dify-plugin) | Source of the OSuite tool plugin on Dify Marketplace, which reviews a planned action before a workflow continues. |
 
 Run the local examples:
 

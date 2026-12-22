@@ -1,0 +1,52 @@
+version: 0.1.1
+type: plugin
+author: ond-holdings-inc
+name: osuite
+label:
+  en_US: OSuite
+  zh_Hans: OSuite
+  ja_JP: OSuite
+description:
+  en_US: Use OSuite to review one Dify action on connected tool paths, check approval status and record the reported outcome.
+  zh_Hans: 使用 OSuite 在已接入的工具路径上逐项审查 Dify 的计划操作，查询审批状态并记录工作流上报的结果。
+  ja_JP: 接続済みのツール経路で、Dify の操作を実行前に 1 件ずつ OSuite で確認し、承認状況を調べてワークフローが報告した結果を記録します。
+icon: icon.svg
+tags:
+  - utilities
+  - productivity
+resource:
+  memory: 268435456
+  permission:
+    tool:
+      enabled: true
+    endpoint:
+      enabled: false
+    model:
+      enabled: false
+    node:
+      enabled: false
+    app:
+      enabled: false
+    storage:
+      enabled: false
+      size: 1048576
+plugins:
+  tools:
+    - provider/osuite.yaml
+meta:
+  version: 0.1.0
+  arch:
+    - amd64
+    - arm64
+  runner:
+    language: python
+    version: "3.12"
+    entrypoint: main
+  minimum_dify_version: 1.0.0
+created_at: 2026-07-15T00:00:00Z
+privacy: PRIVACY.md
+repo: https://github.com/OndCo/OSuite-Governed-Agent-Examples
+contact: support@osuite.ai
+network:
+  domains:
+    - studio.osuite.ai

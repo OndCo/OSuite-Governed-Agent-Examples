@@ -1,0 +1,202 @@
+identity:
+  name: review_planned_work
+  author: ond-holdings-inc
+  label:
+    en_US: Review planned work
+    zh_Hans: 审查计划动作
+    ja_JP: 予定作業をレビュー
+description:
+  human:
+    en_US: Create an OSuite governed action record before a Dify workflow performs consequential work.
+    zh_Hans: 在 Dify workflow 执行重要动作前创建 OSuite 治理动作记录。
+    ja_JP: Dify workflow が重要な作業を実行する前に OSuite の governed action record を作成します。
+  llm: Use before a Dify workflow publishes, deploys, changes business systems, touches sensitive data, or performs an irreversible action. Proceed only if may_continue is true. Otherwise stop and follow stop_detail.
+parameters:
+  - name: goal
+    type: string
+    required: true
+    label:
+      en_US: Goal
+      zh_Hans: 目标
+      ja_JP: 目的
+    human_description:
+      en_US: The business goal of the planned workflow step.
+      zh_Hans: 计划执行的 workflow step 的业务目标。
+      ja_JP: 予定された workflow step の業務目的。
+    llm_description: The business goal of the planned action.
+    form: llm
+  - name: proposed_action
+    type: string
+    required: true
+    label:
+      en_US: Proposed action
+      zh_Hans: 计划动作
+      ja_JP: 予定アクション
+    human_description:
+      en_US: The concrete action Dify is about to perform.
+      zh_Hans: Dify 即将执行的具体动作。
+      ja_JP: Dify が実行しようとしている具体的なアクション。
+    llm_description: The concrete action that should be reviewed before execution.
+    form: llm
+  - name: action_kind
+    type: select
+    required: false
+    label:
+      en_US: Action kind
+      zh_Hans: 动作类型
+      ja_JP: アクション種別
+    human_description:
+      en_US: High-level category for the planned work.
+      zh_Hans: 计划动作的高层分类。
+      ja_JP: 予定作業の大まかな分類。
+    llm_description: Choose the closest category for the planned work.
+    options:
+      - value: workflow
+        label:
+          en_US: Workflow
+          zh_Hans: Workflow
+          ja_JP: Workflow
+      - value: publish
+        label:
+          en_US: Publish or message
+          zh_Hans: 发布或发消息
+          ja_JP: 公開または送信
+      - value: data_access
+        label:
+          en_US: Data access
+          zh_Hans: 数据访问
+          ja_JP: データアクセス
+      - value: system_change
+        label:
+          en_US: System change
+          zh_Hans: 系统修改
+          ja_JP: システム変更
+      - value: external_api
+        label:
+          en_US: External API call
+          zh_Hans: 外部 API 调用
+          ja_JP: 外部 API 呼び出し
+    default: workflow
+    form: llm
+  - name: risk_level
+    type: number
+    required: false
+    label:
+      en_US: Risk level
+      zh_Hans: 风险等级
+      ja_JP: リスクレベル
+    human_description:
+      en_US: Initial caller-estimated risk from 0 to 100.
+      zh_Hans: 调用方初步估计的风险分数，0 到 100。
+      ja_JP: 呼び出し側が推定する 0 から 100 のリスク。
+    llm_description: Initial risk estimate from 0 to 100. OSuite will recalculate its own decision score.
+    form: llm
+  - name: systems_touched
+    type: string
+    required: false
+    label:
+      en_US: Systems touched
+      zh_Hans: 涉及系统
+      ja_JP: 影響システム
+    human_description:
+      en_US: Comma-separated systems affected by the planned action.
+      zh_Hans: 计划动作影响的系统，用逗号分隔。
+      ja_JP: 予定アクションが影響するシステムをカンマ区切りで入力します。
+    llm_description: Comma-separated systems affected by the action, such as CRM, Slack, database, website, or email.
+    form: llm
+  - name: reversible
+    type: boolean
+    required: false
+    label:
+      en_US: Reversible
+      zh_Hans: 可逆
+      ja_JP: 取り消し可能
+    human_description:
+      en_US: Whether the action can be cleanly rolled back.
+      zh_Hans: 该动作是否可以被干净回滚。
+      ja_JP: アクションを安全にロールバックできるか。
+    llm_description: True if the action can be cleanly rolled back.
+    form: llm
+  - name: decision_context
+    type: string
+    required: false
+    label:
+      en_US: Decision context
+      zh_Hans: 决策上下文
+      ja_JP: 判断コンテキスト
+    human_description:
+      en_US: Evidence or assumptions a reviewer should see.
+      zh_Hans: 审批者需要看到的证据或假设。
+      ja_JP: レビュー担当者が確認すべき証拠や前提。
+    llm_description: Concise evidence, assumptions, and reason this action needs review.
+    form: llm
+  - name: tool_input
+    type: string
+    required: false
+    label:
+      en_US: Tool input JSON
+      zh_Hans: Tool input JSON
+      ja_JP: Tool input JSON
+    human_description:
+      en_US: Optional JSON object summarizing the Dify tool input.
+      zh_Hans: 可选 JSON，用来总结 Dify tool input。
+      ja_JP: Dify tool input を要約する任意の JSON。
+    llm_description: Optional compact JSON object with the planned tool input. Do not include secrets.
+    form: llm
+  - name: workflow_id
+    type: string
+    required: false
+    label:
+      en_US: Workflow ID
+      zh_Hans: Workflow ID
+      ja_JP: Workflow ID
+    human_description:
+      en_US: Optional Dify workflow identifier.
+      zh_Hans: 可选 Dify workflow 标识。
+      ja_JP: 任意の Dify workflow ID。
+    llm_description: Optional Dify workflow identifier.
+    form: form
+  - name: node_id
+    type: string
+    required: false
+    label:
+      en_US: Node ID
+      zh_Hans: Node ID
+      ja_JP: Node ID
+    human_description:
+      en_US: Optional Dify node identifier.
+      zh_Hans: 可选 Dify node 标识。
+      ja_JP: 任意の Dify node ID。
+    llm_description: Optional Dify node identifier.
+    form: form
+  - name: agent_id
+    type: string
+    required: false
+    label:
+      en_US: Agent ID override
+      zh_Hans: Agent ID 覆盖
+      ja_JP: Agent ID 上書き
+    human_description:
+      en_US: Optional OSuite agent ID override.
+      zh_Hans: 可选 OSuite agent ID 覆盖。
+      ja_JP: 任意の OSuite agent ID 上書き。
+    llm_description: Optional OSuite agent ID override.
+    form: form
+  - name: policy_profile_id
+    type: string
+    required: false
+    label:
+      en_US: Policy profile override
+      zh_Hans: Policy profile 覆盖
+      ja_JP: Policy profile 上書き
+    human_description:
+      en_US: Optional OSuite policy profile override.
+      zh_Hans: 可选 OSuite policy profile 覆盖。
+      ja_JP: 任意の OSuite policy profile 上書き。
+    llm_description: Optional OSuite policy profile override.
+    form: form
+output_schema:
+  type: object
+extra:
+  python:
+    source: tools/review_planned_work.py

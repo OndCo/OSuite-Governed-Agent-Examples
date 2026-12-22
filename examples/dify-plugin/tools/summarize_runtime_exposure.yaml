@@ -1,0 +1,19 @@
+identity:
+  name: summarize_runtime_exposure
+  author: ond-holdings-inc
+  label:
+    en_US: Summarize runtime exposure
+    zh_Hans: 总结运行时暴露
+    ja_JP: ランタイム露出を要約
+description:
+  human:
+    en_US: Return a read-only OSuite runtime security summary for connected agents, approvals, blocked actions, and exposure backlog.
+    zh_Hans: 返回 OSuite 对已连接 agents、审批、阻断动作和暴露 backlog 的只读运行时安全摘要。
+    ja_JP: 接続された agents、承認、ブロック済みアクション、露出 backlog の OSuite ランタイムセキュリティ要約を返します。
+  llm: Use when a user asks for the current OSuite runtime security posture, exposure score, risky agents, approval-bound actions, or exposure backlog.
+parameters: []
+output_schema:
+  type: object
+extra:
+  python:
+    source: tools/summarize_runtime_exposure.py

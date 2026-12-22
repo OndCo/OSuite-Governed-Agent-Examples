@@ -1,0 +1,113 @@
+identity:
+  name: record_final_outcome
+  author: ond-holdings-inc
+  label:
+    en_US: Record final outcome
+    zh_Hans: 记录最终结果
+    ja_JP: 最終結果を記録
+description:
+  human:
+    en_US: Close an OSuite governed action with the final Dify workflow result.
+    zh_Hans: 使用 Dify workflow 的最终结果关闭 OSuite 治理动作。
+    ja_JP: Dify workflow の最終結果で OSuite governed action を完了します。
+  llm: Use after the reviewed workflow step finishes. Records completion, failure, side effects, and artifacts in OSuite.
+parameters:
+  - name: action_id
+    type: string
+    required: true
+    label:
+      en_US: Action ID
+      zh_Hans: Action ID
+      ja_JP: Action ID
+    human_description:
+      en_US: The OSuite action ID to close.
+      zh_Hans: 需要关闭的 OSuite action ID。
+      ja_JP: 完了する OSuite action ID。
+    llm_description: OSuite action_id returned by review_planned_work.
+    form: llm
+  - name: outcome
+    type: select
+    required: true
+    label:
+      en_US: Outcome
+      zh_Hans: 结果
+      ja_JP: 結果
+    human_description:
+      en_US: Final outcome of the workflow step.
+      zh_Hans: Workflow step 的最终结果。
+      ja_JP: workflow step の最終結果。
+    llm_description: Final outcome of the reviewed work.
+    options:
+      - value: completed
+        label:
+          en_US: Completed
+          zh_Hans: 已完成
+          ja_JP: 完了
+      - value: failed
+        label:
+          en_US: Failed
+          zh_Hans: 失败
+          ja_JP: 失敗
+      - value: cancelled
+        label:
+          en_US: Cancelled
+          zh_Hans: 已取消
+          ja_JP: キャンセル
+    form: llm
+  - name: summary
+    type: string
+    required: false
+    label:
+      en_US: Summary
+      zh_Hans: 摘要
+      ja_JP: サマリー
+    human_description:
+      en_US: Concise summary of what happened.
+      zh_Hans: 对实际发生内容的简洁总结。
+      ja_JP: 実際に起きたことの簡潔な要約。
+    llm_description: Concise summary of the final result.
+    form: llm
+  - name: side_effects
+    type: string
+    required: false
+    label:
+      en_US: Side effects
+      zh_Hans: 副作用
+      ja_JP: 副作用
+    human_description:
+      en_US: Comma-separated side effects observed.
+      zh_Hans: 观察到的副作用，用逗号分隔。
+      ja_JP: 観測された副作用をカンマ区切りで入力します。
+    llm_description: Comma-separated side effects, such as message sent, record updated, file exported.
+    form: llm
+  - name: artifacts_created
+    type: string
+    required: false
+    label:
+      en_US: Artifacts created
+      zh_Hans: 创建的产物
+      ja_JP: 作成された成果物
+    human_description:
+      en_US: Comma-separated artifacts created by the step.
+      zh_Hans: 该步骤创建的产物，用逗号分隔。
+      ja_JP: step によって作成された成果物をカンマ区切りで入力します。
+    llm_description: Comma-separated artifact names, URLs, or identifiers.
+    form: llm
+  - name: error_message
+    type: string
+    required: false
+    label:
+      en_US: Error message
+      zh_Hans: 错误信息
+      ja_JP: エラーメッセージ
+    human_description:
+      en_US: Error message if the step failed.
+      zh_Hans: 如果步骤失败，填写错误信息。
+      ja_JP: step が失敗した場合のエラーメッセージ。
+    llm_description: Error message if outcome is failed.
+    form: llm
+output_schema:
+  type: object
+extra:
+  python:
+    source: tools/record_final_outcome.py

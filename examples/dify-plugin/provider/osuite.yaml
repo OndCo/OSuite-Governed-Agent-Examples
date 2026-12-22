@@ -1,0 +1,99 @@
+identity:
+  author: ond-holdings-inc
+  name: osuite
+  label:
+    en_US: OSuite
+    zh_Hans: OSuite
+    ja_JP: OSuite
+  description:
+    en_US: Govern Dify workflow actions with OSuite preflight review, approvals, outcome recording, and runtime exposure summaries.
+    zh_Hans: 使用 OSuite 对 Dify 工作流动作进行预检查、审批状态查询、结果记录和运行时暴露摘要。
+    ja_JP: OSuite で Dify ワークフローの事前レビュー、承認確認、結果記録、ランタイム露出サマリーを行います。
+  icon: icon.svg
+  tags:
+    - utilities
+    - productivity
+credentials_for_provider:
+  osuite_base_url:
+    type: text-input
+    required: false
+    label:
+      en_US: OSuite Base URL
+      zh_Hans: OSuite Base URL
+      ja_JP: OSuite Base URL
+    placeholder:
+      en_US: https://studio.osuite.ai
+      zh_Hans: https://studio.osuite.ai
+      ja_JP: https://studio.osuite.ai
+    help:
+      en_US: Your OSuite Studio endpoint. Leave blank to use OSuite Cloud.
+      zh_Hans: 你的 OSuite Studio 地址。留空则使用 OSuite Cloud。
+      ja_JP: OSuite Studio のエンドポイント。空欄の場合は OSuite Cloud を使用します。
+  osuite_api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: OSuite API Key
+      zh_Hans: OSuite API Key
+      ja_JP: OSuite API Key
+    placeholder:
+      en_US: nd_im_...
+      zh_Hans: nd_im_...
+      ja_JP: nd_im_...
+    help:
+      en_US: A workspace API key generated in OSuite Studio.
+      zh_Hans: 在 OSuite Studio 中生成的 workspace API key。
+      ja_JP: OSuite Studio で生成した workspace API key。
+  default_agent_id:
+    type: text-input
+    required: false
+    label:
+      en_US: Default Agent ID
+      zh_Hans: 默认 Agent ID
+      ja_JP: デフォルト Agent ID
+    placeholder:
+      en_US: dify-governed-workflow
+      zh_Hans: dify-governed-workflow
+      ja_JP: dify-governed-workflow
+    help:
+      en_US: Stable identifier for the Dify workflow or agent shown in OSuite.
+      zh_Hans: 显示在 OSuite 中的 Dify workflow 或 agent 稳定标识。
+      ja_JP: OSuite に表示される Dify workflow / agent の安定 ID。
+  default_agent_name:
+    type: text-input
+    required: false
+    label:
+      en_US: Default Agent Name
+      zh_Hans: 默认 Agent 名称
+      ja_JP: デフォルト Agent 名
+    placeholder:
+      en_US: Dify governed workflow
+      zh_Hans: Dify governed workflow
+      ja_JP: Dify governed workflow
+    help:
+      en_US: Human-readable name for OSuite audit views.
+      zh_Hans: 用于 OSuite 审计界面的可读名称。
+      ja_JP: OSuite の監査画面に表示する名前。
+  policy_profile_id:
+    type: text-input
+    required: false
+    label:
+      en_US: Policy Profile ID
+      zh_Hans: Policy Profile ID
+      ja_JP: Policy Profile ID
+    placeholder:
+      en_US: Leave blank for OSuite defaults
+      zh_Hans: 留空则使用 OSuite 默认策略
+      ja_JP: 空欄の場合は OSuite の既定ポリシーを使用
+    help:
+      en_US: Optional OSuite policy profile. Leave empty to use workspace or agent defaults.
+      zh_Hans: 可选 OSuite policy profile。留空则使用 workspace 或 agent 默认策略。
+      ja_JP: 任意の OSuite policy profile。空欄の場合は workspace / agent の既定値を使用します。
+tools:
+  - tools/review_planned_work.yaml
+  - tools/check_if_approved.yaml
+  - tools/record_final_outcome.yaml
+  - tools/summarize_runtime_exposure.yaml
+extra:
+  python:
+    source: provider/osuite.py

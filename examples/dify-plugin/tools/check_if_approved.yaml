@@ -1,0 +1,32 @@
+identity:
+  name: check_if_approved
+  author: ond-holdings-inc
+  label:
+    en_US: Check if approved
+    zh_Hans: 检查是否已批准
+    ja_JP: 承認状態を確認
+description:
+  human:
+    en_US: Check whether a governed OSuite action waiting for approval may continue.
+    zh_Hans: 检查等待审批的 OSuite 治理动作是否可以继续。
+    ja_JP: 承認待ちの OSuite governed action が続行可能か確認します。
+  llm: Use after review_planned_work returns approval_required=true. Check the same action_id. Proceed only if may_continue is true.
+parameters:
+  - name: action_id
+    type: string
+    required: true
+    label:
+      en_US: Action ID
+      zh_Hans: Action ID
+      ja_JP: Action ID
+    human_description:
+      en_US: The OSuite action ID returned by Review planned work.
+      zh_Hans: Review planned work 返回的 OSuite action ID。
+      ja_JP: Review planned work が返した OSuite action ID。
+    llm_description: OSuite action_id returned by review_planned_work.
+    form: llm
+output_schema:
+  type: object
+extra:
+  python:
+    source: tools/check_if_approved.py
