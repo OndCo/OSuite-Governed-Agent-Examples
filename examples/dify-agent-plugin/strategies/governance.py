@@ -157,29 +157,34 @@ class Governance:
                     hint = " Approval storage failed. Check the action manually before retrying."
             elif not self.state.key:
                 hint = " No conversation state was saved. Run again after approval."
-            detail = reply.get("policy_reason") or reply.get("stop_detail")
-            if not isinstance(detail, str) or not detail.strip():
-                detail = "Workspace policy requires a human decision."
-            detail = redact(detail, call.secrets if call else set())[:500]
+            detail = self._why(reply, call) or "Workspace policy requires a human decision."
             if not call:
                 hint = MOVE_ON
+            elif not hint:
+                hint = " After it is approved, send any message here to continue."
             yield self.agent.create_text_message(
-                f"{name} is waiting for approval ({action}). {detail}\n{self._link(reply)}{hint}"
+                f"{name} is waiting for approval. {detail}\n{self._link(reply, action)}{hint.strip()}"
             )
         elif decision != "allow":
-            detail = reply.get("policy_reason") or reply.get("stop_detail")
-            detail = redact(detail, call.secrets if call else set())[:500] if isinstance(detail, str) else ""
             yield self.agent.create_text_message(
-                f"{name} did not run ({action}): {decision}. {detail}\n{self._link(reply)}"
+                f"{name} did not run. {self._why(reply, call) or decision.capitalize() + '.'}\n{self._link(reply, action)}"
             )
         return decision, action
 
     @staticmethod
-    def _link(reply):
+    def _why(reply, call):
+        # The first reason is written for people. The rest are for the Studio record.
+        detail = reply.get("policy_reason") or reply.get("stop_detail")
+        if not isinstance(detail, str):
+            return ""
+        return redact(detail.split("; ")[0].strip(), call.secrets if call else set())[:500]
+
+    @staticmethod
+    def _link(reply, action):
         url = reply.get("replay_url")
         if isinstance(url, str) and url.startswith(("https://", "http://")):
-            return url
-        return "Open OSuite Studio."
+            return f"Review it: {url}\n"
+        return f"Open OSuite Studio and find {action}.\n"
 
     def _record(self, name, action, outcome):
         start = perf_counter()

@@ -36,7 +36,7 @@ WAIT = dict(
     may_continue=False,
     approval_required=True,
     stop_reason="pending_approval",
-    policy_reason="Manager review required",
+    policy_reason="Manager review required; Built-in trust control: internal note",
     replay_url="https://example.invalid/replay/act_1",
 )
 RECORDED = {"action_id": "act_1", "ok": True, "outcome_recorded": True, "session_closed": True}
@@ -267,7 +267,8 @@ class StrategyTests(unittest.TestCase):
         """a waiting request ends the turn and stops the remaining calls"""
         text = self.wait(call(), call("find", {}, "c2"))
         self.assertEqual(self.s.events, ["model", REVIEW])
-        for fragment in ("send", WAIT["policy_reason"], WAIT["replay_url"]):
+        self.assertNotIn("internal note", text)
+        for fragment in ("send", "Manager review required", "send any message here", WAIT["replay_url"]):
             self.assertIn(fragment, text)
         key, data = next(iter(self.s.storage.rows.items()))
         self.assertIn("app-A", key)
