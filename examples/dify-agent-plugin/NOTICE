@@ -1,0 +1,11 @@
+OSuite Governed Agent 0.1.0
+
+Portions from Dify Agent Strategies (cot_agent)
+Copyright 2025 LangGenius, Inc.
+Licensed under the Apache License, Version 2.0 (see LICENSE).
+https://github.com/langgenius/dify-official-plugins/tree/33c307d07dbe574f19a974f3d5974cbc15937afe/agent-strategies/cot_agent
+
+The function_calling strategy and declaration, entry point and provider
+were adapted to register a separate strategy, review calls, resume waiting
+work and report outcomes with restricted logs. The tool_allowlist.py and
+tool_response.py helpers are included unchanged.

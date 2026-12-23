@@ -1,0 +1,15 @@
+identity:
+  author: ond-holdings-inc
+  name: osuite_agent
+  label:
+    en_US: OSuite Governed Agent
+    zh_Hans: OSuite Governed Agent
+  description:
+    en_US: Review each configured tool call with OSuite before execution.
+    zh_Hans: 在执行前通过 OSuite 审查每次工具调用。
+  icon: icon.svg
+strategies:
+  - strategies/function_calling.yaml
+extra:
+  python:
+    source: provider/agent.py
