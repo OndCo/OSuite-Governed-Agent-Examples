@@ -5,7 +5,7 @@ Select **OSuite Governed Agent** once in an Agent node. From then on, the strate
 ## Install
 
 1. In the Dify workspace, install **OSuite** 0.1.1 from Marketplace and authorize it under **Tools → OSuite**. Check that it points to the intended Studio workspace. The strategy uses the credentials saved there.
-2. In **Plugins**, install `osuite-agent-0.1.0.difypkg` from a local file. Allow tool, LLM and plugin storage access.
+2. In **Plugins**, install **OSuite Governed Agent** from Marketplace. Allow tool, LLM and plugin storage access.
 3. In the **Agent** node, select **OSuite Governed Agent**, choose a function-calling model and add the business tools with unique names. Set the instruction and query. You can also bind files, history, an allowed tool list and the iteration limit. Leave the OSuite review, check and record tools out of the model's tool list.
 
 ## When the agent stops
@@ -27,5 +27,7 @@ Use one governed node per app and conversation and serialize messages for that c
 ## Development
 
 From the plugin directory with Python 3.12 and the SDK in `requirements.txt`, run `PYTHONPATH=. python -m unittest discover -s tests -v`. Build with `dify plugin package . -o ../osuite-agent-0.1.0.difypkg`. The package excludes tests. See [NOTICE](NOTICE) for the upstream strategy and license.
+
+Source code: https://github.com/OndCo/OSuite-Governed-Agent-Examples/tree/main/examples/dify-agent-plugin
 
 Support: support@osuite.ai
