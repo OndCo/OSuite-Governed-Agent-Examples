@@ -660,7 +660,9 @@ def main():
         for f in failures:
             print(" -", f)
         return 1
-    print("OK")
+    scope = load(sys.argv[1], "scope.json")
+    print(f"OK. Positions {scope['first_position']} to {scope['last_position']} are all present. The signatures, the ordered "
+          "hashes and the witnessed count match. A change that never entered this log is not covered.")
     return 0
 
 

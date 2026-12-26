@@ -58,7 +58,7 @@ We edited copies of the records in 24 ways, such as another reviewer, a reversed
 
 We copied the folder to a second computer, switched off its network and ran `verify.mjs` with Node.js 22 and 24. No OSuite software was installed for the check. The output was identical to the first computer's.
 
-We also gave [FORMAT.md](FORMAT.md) and the signed files to a coding agent that had not seen our code. It wrote [verify.py](verify.py), which accepted the records on its first run and reported all ten kinds of edit the agent tried. We then reworded the passages it had been unsure about.
+We also gave [FORMAT.md](FORMAT.md) and the signed files to a coding agent that had not seen our code. It wrote [verify.py](verify.py), which accepted the records on its first run and reported all ten kinds of edit the agent tried. We then reworded the passages it had been unsure about. Later we changed one thing in the program: a successful check now says what it covered instead of printing only `OK`.
 
 ## What this does not show
 
