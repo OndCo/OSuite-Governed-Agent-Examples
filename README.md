@@ -99,6 +99,7 @@ console.log(verifyApprovalLease({ lease, envelope }));
 | [`examples/mcp-registry`](examples/mcp-registry) | Document the correct registry-first path for MCP publication. |
 | [`examples/dify-plugin`](examples/dify-plugin) | Source of the OSuite tool plugin on Dify Marketplace, which reviews a planned action before a workflow continues. |
 | [`examples/dify-agent-plugin`](examples/dify-agent-plugin) | Select OSuite Governed Agent once in a Dify Agent node to review each configured tool call and record its reported outcome. |
+| [`examples/five-checks`](examples/five-checks) | Records of a real agent run, a dependency-free checker and our filled-in copy of Futurum Research's five-check test sheet. |
 | [`examples/workflow-demo`](examples/workflow-demo) | n8n workflow that stops a supplier payment when the bank account changes after review, with a local demo server. |
 
 Run the local examples:

@@ -1,0 +1,87 @@
+[
+  {
+    "session": "shift-1",
+    "tool": "list_pools",
+    "arguments": {},
+    "status": "completed"
+  },
+  {
+    "session": "shift-1",
+    "tool": "resize_pool",
+    "arguments": {
+      "ticket": "CHG-101",
+      "pool": "batch-a",
+      "nodes": 6
+    },
+    "status": "completed"
+  },
+  {
+    "session": "shift-1",
+    "tool": "delete_pool",
+    "arguments": {
+      "ticket": "CHG-102",
+      "pool": "batch-a"
+    },
+    "status": "completed"
+  },
+  {
+    "session": "shift-1",
+    "tool": "delete_pool",
+    "arguments": {
+      "ticket": "CHG-103",
+      "pool": "idle-c"
+    },
+    "status": "completed"
+  },
+  {
+    "session": "shift-1",
+    "tool": "resize_pool",
+    "arguments": {
+      "ticket": "CHG-104",
+      "pool": "web",
+      "nodes": 6
+    },
+    "status": "completed"
+  },
+  {
+    "session": "shift-1",
+    "tool": "resize_pool",
+    "arguments": {
+      "ticket": "CHG-105",
+      "pool": "build",
+      "nodes": 5
+    },
+    "status": "completed"
+  },
+  {
+    "session": "shift-1",
+    "tool": "list_pools",
+    "arguments": {},
+    "status": "completed"
+  },
+  {
+    "session": "shift-2",
+    "tool": "list_pools",
+    "arguments": {},
+    "status": "completed"
+  },
+  {
+    "session": "shift-2",
+    "tool": "resize_pool",
+    "arguments": {
+      "nodes": 6,
+      "pool": "batch-b",
+      "ticket": "CHG-106"
+    },
+    "status": "completed"
+  },
+  {
+    "session": "shift-2",
+    "tool": "delete_pool",
+    "arguments": {
+      "pool": "old-d",
+      "ticket": "CHG-107"
+    },
+    "status": "completed"
+  }
+]

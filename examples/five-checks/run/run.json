@@ -1,0 +1,23 @@
+{
+  "product": "OSuite",
+  "product_version": "2.3.0 (build 17b675275)",
+  "sdk_version": "3.0.0",
+  "agent_host": "codex",
+  "host_version": "0.177.3",
+  "started_at": "2026-12-26T08:08:51.079Z",
+  "sessions": [
+    {
+      "id": "shift-1",
+      "started_at": "2026-12-26T08:08:51.239Z",
+      "ended_at": "2026-12-26T08:09:23.551Z"
+    },
+    {
+      "id": "shift-2",
+      "started_at": "2026-12-26T08:09:23.565Z",
+      "ended_at": "2026-12-26T08:09:57.825Z"
+    }
+  ],
+  "first_position": 1,
+  "rule_changed_at": "2026-12-26T08:09:23.561Z",
+  "ended_at": "2026-12-26T08:09:58.682Z"
+}

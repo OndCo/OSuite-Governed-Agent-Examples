@@ -6,7 +6,7 @@
   "description": "Reference examples for action-bound governance in AI agent frameworks.",
   "scripts": {
     "test": "node --test packages/governed-action-core/test/*.test.js",
-    "examples:smoke": "node examples/mcp-server/src/server.js --smoke && node examples/shell-agent/demo.js"
+    "examples:smoke": "node examples/mcp-server/src/server.js --smoke && node examples/shell-agent/demo.js && node examples/five-checks/verify.mjs examples/five-checks/run"
   },
   "workspaces": [
     "packages/*",

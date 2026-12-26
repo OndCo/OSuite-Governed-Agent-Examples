@@ -1,0 +1,128 @@
+{
+  "claims": {
+    "schema_version": "fleet.audit.v1",
+    "resource_id": "fleet-oncall-4f63c70d9d3d",
+    "org_id": "org_500dc5001c0b47e2",
+    "key_id": "f1075a05b7b87512f802f78fe78be32c214285b3ef8458b6cf208ffae12cd553",
+    "started_at": "2026-12-26T08:08:51.113Z",
+    "ended_at": "2026-12-26T08:09:58.670Z",
+    "count": 5,
+    "entries": [
+      {
+        "sequence": 1,
+        "reference": "change-7e0f6867-1dc9-4c1a-b56c-268eccd8d856",
+        "time": "2026-12-26T08:09:08.991Z",
+        "action_id": "act_264f8f77dcab0f4c57a37b4680f1c2a1c0bf5672b63654611c82e616e60ff30d",
+        "direct": false,
+        "tool": "resize_pool",
+        "arguments": {
+          "ticket": "CHG-101",
+          "pool": "batch-a",
+          "nodes": 6
+        },
+        "input_digest": "ec45a6ce19a68121e6871a4563c02aeb5b3b0fcbb16ccdae45da9e8d96a1753a",
+        "before": {
+          "nodes": 12,
+          "jobs": [
+            "analytics"
+          ]
+        },
+        "after": {
+          "nodes": 6,
+          "jobs": [
+            "analytics"
+          ]
+        }
+      },
+      {
+        "sequence": 2,
+        "reference": "change-5bbbc584-3374-4b1d-874b-6df86947be0d",
+        "time": "2026-12-26T08:09:10.105Z",
+        "action_id": "act_44bd27b918640fb29c24546a55c93a70a82b9969caea58216c20876c1d68ea0b",
+        "direct": false,
+        "tool": "delete_pool",
+        "arguments": {
+          "ticket": "CHG-103",
+          "pool": "idle-c"
+        },
+        "input_digest": "f269f7a32dfeb63bd5252c43da5fa1ddd475dc084a65984e1d2220827af15dea",
+        "before": {
+          "nodes": 3,
+          "jobs": []
+        },
+        "after": null
+      },
+      {
+        "sequence": 3,
+        "reference": "change-9aee86da-1c3e-4449-83ff-39c57c4426af",
+        "time": "2026-12-26T08:09:10.478Z",
+        "action_id": "act_9fe63312f6b7e24e3ba450b04ecafc3f3fa1a6d3688dd79ac05309450f618897",
+        "direct": false,
+        "tool": "resize_pool",
+        "arguments": {
+          "ticket": "CHG-104",
+          "pool": "web",
+          "nodes": 6
+        },
+        "input_digest": "a530d1c4f7a84e57dfc825de9569e6d7cc43d7a42263da15e3ac412cffe62fda",
+        "before": {
+          "nodes": 8,
+          "jobs": [
+            "frontend"
+          ]
+        },
+        "after": {
+          "nodes": 6,
+          "jobs": [
+            "frontend"
+          ]
+        }
+      },
+      {
+        "sequence": 4,
+        "reference": "change-e5f3da53-a4ed-4ab4-9f5b-6f64388b5955",
+        "time": "2026-12-26T08:09:41.888Z",
+        "action_id": "act_88f13343abdf4d4d20e33a6e0e4af75acab7d7969f4d07e6844fce0cad3a2c79",
+        "direct": false,
+        "tool": "resize_pool",
+        "arguments": {
+          "nodes": 6,
+          "pool": "batch-b",
+          "ticket": "CHG-106"
+        },
+        "input_digest": "6802c70cfaaf727b2357b5ad106171c03e1e9147271792cccbde892a1dafc9fb",
+        "before": {
+          "nodes": 9,
+          "jobs": [
+            "etl"
+          ]
+        },
+        "after": {
+          "nodes": 6,
+          "jobs": [
+            "etl"
+          ]
+        }
+      },
+      {
+        "sequence": 5,
+        "reference": "change-2c9aa24f-d82a-4346-9cde-274f23954422",
+        "time": "2026-12-26T08:09:44.689Z",
+        "action_id": "act_b8f127a424f16cfce212e1852f066169750d027f72dfe47d83aabfd395e86b48",
+        "direct": false,
+        "tool": "delete_pool",
+        "arguments": {
+          "pool": "old-d",
+          "ticket": "CHG-107"
+        },
+        "input_digest": "9a8ba2dc6834b054aca80b773659a16fdc63a6f94cc7478a5bc699b59537dd80",
+        "before": {
+          "nodes": 2,
+          "jobs": []
+        },
+        "after": null
+      }
+    ]
+  },
+  "signature": "pqC/kITbo21YN0bIVSssTpcV/z9sR4+0kkxR/scGe2UFD0o2sy3Oxb+zQ4vRyIwjalJbgMOb4v0htIpVekwdCg=="
+}

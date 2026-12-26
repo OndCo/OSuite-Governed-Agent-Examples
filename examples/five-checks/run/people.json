@@ -1,0 +1,12 @@
+[
+  {
+    "id": "usr_a_58c4caa921e5",
+    "name": "Test reviewer 1",
+    "role": "admin"
+  },
+  {
+    "id": "usr_b_edcef83cbaed",
+    "name": "Test reviewer 2",
+    "role": "admin"
+  }
+]

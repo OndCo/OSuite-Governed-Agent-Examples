@@ -1,0 +1,17 @@
+{
+  "proof": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEADgmWyfO6zUPrZZ1RbxSBjj6uf7lw0xQeWNEb3e8Lcww=\n-----END PUBLIC KEY-----\n",
+  "checkpoint": "-----BEGIN PUBLIC KEY-----\nMCowBQYDK2VwAyEAVi73FgJ1VvOLCiwrp0QM3O+BTwbWbcFEWxhXLDPPMVc=\n-----END PUBLIC KEY-----\n",
+  "runtimes": [
+    {
+      "agent_id": "oncall-4f63c70d9d3d",
+      "public_key": "-----BEGIN PUBLIC KEY-----\nMIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAwkg0YCss7T8e+OVbBjgx\n1bUITIrt/sBgEWsnvAUz8yHQARqjAB9aquK4pJ5fDxM2uZnOERMl340dRchS+Vlt\n9za12bWSgxyF1szLnLrY5faWraYY+M/Y81YfCUo34AdNnlEJiro7TN78pHbYafEQ\nm2V40uiHhUCsOx0zvUbuxp3EJme85bYzXDgonTJwWyTDZdgri46CccykN+Gv12Xl\nVPvJ7K7maykNjYJP+0b3MuOpNRcIlWfsa40mDnXnbtO0EMKPkyveprDCue1Tz+he\nJwXvn8y6y1WFtAGJXxdsTkmExzonUvL89hc+FT0bm0zTjaaUAeqCvhCxMWBtx25u\npwIDAQAB\n-----END PUBLIC KEY-----\n"
+    }
+  ],
+  "owners": [
+    {
+      "resource_id": "fleet-oncall-4f63c70d9d3d",
+      "public_key": "MCowBQYDK2VwAyEAXmzR0oboSsqTuYIaUHuUFhwTAyGb3e2r11yle93TTvM="
+    }
+  ],
+  "issuers": []
+}

@@ -1,0 +1,6 @@
+{
+  "name": "five-checks-lab",
+  "private": true,
+  "type": "module",
+  "dependencies": { "osuite": "3.0.0" }
+}
