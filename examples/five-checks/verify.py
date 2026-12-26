@@ -437,7 +437,9 @@ def check_decision(w, p, B, A, K, S, M, m):
         return "no vote", False
     R = receipts[0]
     receipt_hash_ok(w, R, "approval")
-    fields = ("actor_id", "actor_type", "source", "decision", "decided_at")
+    fields = ["actor_id", "actor_type", "source", "decision", "decided_at"]
+    if "reviewer_role" in R:  # Studio records it from December 2026
+        fields.append("reviewer_role")
     check(same(B.get("approvals"), [{f: R.get(f) for f in fields}]), w, "approvals list differs from the signed receipt (reviewer/decision)")
     check(R.get("actor_type") == "human_approver" and R.get("source") == "workspace", w, "reviewer type/source")
     aid = A["action_id"]

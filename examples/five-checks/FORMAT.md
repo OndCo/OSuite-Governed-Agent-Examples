@@ -183,7 +183,7 @@ Check `B.runtime_receipts[0].decision` for admission. Expect `admitted` on autom
 The `allow` route has empty `B.approvals` and `B.approval_receipts` and null `p.observation.approval_decision`.
 For `require_approval` read the workspace receipt R in `B.approval_receipts`. The route `require_dual_approval` holds two receipts and is outside this guide. Match the array to `A.approval_context.receipts`.
 Require `R.receipt_hash = J(R without receipt_hash)`. Keep all other fields, including `reason`. Apply the same rule to `A.cava.receipt`.
-`B.approvals` repeats `actor_id,actor_type,source,decision,decided_at`. For a vote in Studio the type is `human_approver` and the source is `workspace`.
+`B.approvals` repeats `actor_id,actor_type,source,decision,decided_at`, and `reviewer_role` when the receipt has one. For a vote in Studio the type is `human_approver` and the source is `workspace`.
 Check `workflow_id="wf_"+A.action_id`, `policy_id=S.policy_version_id`, and `tool_input_digest=m.input_digest`.
 Require `R.approval_binding="canonical_fingerprint"`. Match R and `R.approval_scope` on action_id and canonical_fingerprint. Require `kind="single_action"` and `reusable=false` in scope.
 Use A's action ID and `A.cava.fingerprint`, which is `J(A.cava.canonical_action without raw_operation)`.
