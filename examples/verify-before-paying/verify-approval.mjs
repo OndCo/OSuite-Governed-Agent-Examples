@@ -7,6 +7,17 @@ const PREDICATE = "https://osuite.ai/attestations/native-tool/v1";
 // Written by the SDK next to the fields that the reviewer read.
 const SDK_FIELDS = ["osuite_native_call", "runtime_family", "adapter_mode"];
 
+// Anyone can sign for these Ed25519 keys without a private key, and some Node versions accept such signatures.
+const LOW_ORDER = new Set([
+  "0000000000000000000000000000000000000000000000000000000000000000",
+  "0100000000000000000000000000000000000000000000000000000000000000",
+  "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05",
+  "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a",
+  "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+  "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+  "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+]);
+
 const canonical = value => Array.isArray(value) ? `[${value.map(canonical).join(",")}]`
   : value && typeof value === "object" ? `{${Object.keys(value).sort().map(key => `${JSON.stringify(key)}:${canonical(value[key])}`).join(",")}}`
   : JSON.stringify(value);
@@ -31,6 +42,9 @@ function open(envelope, key) {
  */
 export function approvalCheck({ studioKey, workspaceId, toolName, approvers, needed = () => 1, maxAgeMs = 15 * 60_000 }) {
   const key = createPublicKey(studioKey), allowed = new Set(approvers);
+  const point = key.export({ type: "spki", format: "der" }).subarray(-32);
+  point[31] &= 0x7f; // The top bit is the sign of x.
+  if (key.asymmetricKeyType !== "ed25519" || LOW_ORDER.has(point.toString("hex"))) throw new Error("studioKey must be a valid Ed25519 public key");
   return function check(payment, envelope, now = Date.now()) {
     const refuse = reason => ({ release: false, reason });
     if (!envelope) return refuse("NO_APPROVAL");

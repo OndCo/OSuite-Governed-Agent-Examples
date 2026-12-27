@@ -169,6 +169,18 @@ def b64(s):
     return raw
 
 
+# Anyone can sign for these Ed25519 keys without a private key.
+LOW_ORDER = {bytes.fromhex(y) for y in (
+    "0000000000000000000000000000000000000000000000000000000000000000",
+    "0100000000000000000000000000000000000000000000000000000000000000",
+    "26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05",
+    "c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a",
+    "ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+    "edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+    "eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f",
+)}
+
+
 def spki(text):
     """SPKI DER from PEM or base64 DER. Returns (der, key)."""
     need(isinstance(text, str), "key is not a string")
@@ -181,6 +193,8 @@ def spki(text):
     key = serialization.load_der_public_key(der)
     again = key.public_bytes(serialization.Encoding.DER, serialization.PublicFormat.SubjectPublicKeyInfo)
     need(again == der, "key is not canonical SPKI DER")
+    # The top bit is the sign of x.
+    need(der[-32:-1] + bytes([der[-1] & 0x7F]) not in LOW_ORDER, "key is a low-order point")
     return der, key
 
 

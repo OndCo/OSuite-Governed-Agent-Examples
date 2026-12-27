@@ -29,11 +29,27 @@ const same = (a, b) => canonical(a) === canonical(b);
 const inputHash = (tool_name, tool_input) => digest({ tool_name, tool_input });
 const decode = s => Buffer.from(s, 'base64');
 
+// Anyone can sign for these Ed25519 keys without a private key, and some Node versions accept such signatures.
+const lowOrder = new Set([
+  '0000000000000000000000000000000000000000000000000000000000000000',
+  '0100000000000000000000000000000000000000000000000000000000000000',
+  '26e8958fc2b227b045c3f489f2ef98f0d5dfac05d3c63339b13802886d53fc05',
+  'c7176a703d4dd84fba3c0b760d10670f2a2053fa2c39ccc64ec7fd7792ac037a',
+  'ecffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+  'edffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+  'eeffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff7f',
+]);
+function usable(key) {
+  const point = key.export({ type: 'spki', format: 'der' }).subarray(-32);
+  point[31] &= 0x7f; // The top bit is the sign of x.
+  return lowOrder.has(point.toString('hex')) ? null : key;
+}
+
 // Read PEM or base64 SPKI. A public key must be obtained independently.
 function publicKey(s) {
   try {
-    if (s.startsWith('-----BEGIN PUBLIC KEY-----')) return createPublicKey(s);
-    if (decode(s).toString('base64') === s) return createPublicKey({ key: decode(s), format: 'der', type: 'spki' });
+    if (s.startsWith('-----BEGIN PUBLIC KEY-----')) return usable(createPublicKey(s));
+    if (decode(s).toString('base64') === s) return usable(createPublicKey({ key: decode(s), format: 'der', type: 'spki' }));
   } catch {}
   return null;
 }

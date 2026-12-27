@@ -18,6 +18,11 @@ const statement = (change = {}, predicateType = "https://osuite.ai/attestations/
 const check = approvalCheck({ studioKey: publicKey.export({ type: "spki", format: "pem" }), workspaceId: "org_1", toolName: "pay", approvers: ["ana", "ben"] });
 const answer = (value, input = payment) => check(input, value, at).reason ?? "RELEASE";
 
+test("refuses a Studio key that anyone can sign for", () => {
+  const der = Buffer.from(`302a300506032b657003210001${"00".repeat(31)}`, "hex").toString("base64");
+  assert.throws(() => approvalCheck({ studioKey: `-----BEGIN PUBLIC KEY-----\n${der}\n-----END PUBLIC KEY-----\n`, workspaceId: "org_1", toolName: "pay", approvers: ["ana"] }), /valid Ed25519/);
+});
+
 test("releases the payment that was approved", () => assert.equal(answer(seal(statement())), "RELEASE"));
 
 test("refuses another kind of record signed with the same key", () =>
