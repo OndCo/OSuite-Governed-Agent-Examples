@@ -101,6 +101,7 @@ console.log(verifyApprovalLease({ lease, envelope }));
 | [`examples/dify-agent-plugin`](examples/dify-agent-plugin) | Select OSuite Governed Agent once in a Dify Agent node to review each configured tool call and record its reported outcome. |
 | [`examples/five-checks`](examples/five-checks) | Records of a real agent run, a dependency-free checker and our filled-in copy of Futurum Research's five-check test sheet. |
 | [`examples/verify-before-paying`](examples/verify-before-paying) | Let the system that moves the money check the signed approval itself, offline, before it pays. |
+| [`examples/records-check`](examples/records-check) | Have your coding tool write a check that compares an action with your own records, and let OSuite Studio ask it before the action runs. |
 | [`examples/workflow-demo`](examples/workflow-demo) | n8n workflow that stops a supplier payment when the bank account changes after review, with a local demo server. |
 
 Run the local examples:

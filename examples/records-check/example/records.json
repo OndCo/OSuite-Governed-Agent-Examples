@@ -1,0 +1,9 @@
+[
+  { "type": "hire_agreement", "at": "2026-06-01T09:00:00Z", "hire_id": "HQ-42", "crates": 8 },
+  { "type": "credit_opt_in", "at": "2026-06-01T09:05:00Z", "hire_id": "HQ-42" },
+  { "type": "credit_issued", "at": "2026-06-03T15:10:00Z", "hire_id": "HQ-42", "return_id": "RT-17", "crates": 3, "cents": 1500 },
+  { "type": "credit_withdrawn", "at": "2026-06-04T11:00:00Z", "hire_id": "HQ-42" },
+  { "type": "credit_opt_in", "at": "2026-06-05T10:15:00Z", "hire_id": "HQ-42" },
+  { "type": "checked_in", "at": "2026-06-06T14:30:00Z", "hire_id": "HQ-42", "return_id": "RT-18" },
+  { "type": "credit_slip", "at": "2026-06-06T14:32:00.250Z", "hire_id": "HQ-42", "return_id": "RT-18", "crates": 5, "cents": 2500 }
+]
